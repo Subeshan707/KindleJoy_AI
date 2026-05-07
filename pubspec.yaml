@@ -1,0 +1,72 @@
+name: autism_ai
+description: AI-driven behavioral companion for children with Autism Spectrum Disorder
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Networking
+  http: ^1.2.1
+  dio: ^5.4.3+1
+
+  # Local Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.2.3
+  path_provider: ^2.1.3
+
+  # UI & Animation
+  lottie: ^3.1.2
+  google_fonts: ^6.2.1
+  cached_network_image: ^3.3.1
+  percent_indicator: ^4.2.3
+  fl_chart: ^0.68.0
+  flutter_animate: ^4.5.0
+  shimmer: ^3.0.0
+  confetti: ^0.7.0
+
+  # Text to Speech
+  flutter_tts: ^4.0.2
+
+  # Camera & Image
+  camera: ^0.10.5+9
+  image: ^4.1.7
+  image_picker: ^1.1.2
+
+  # Utilities
+  uuid: ^4.3.3
+  intl: ^0.19.0
+  connectivity_plus: ^6.0.3
+  flutter_dotenv: ^5.1.0
+  go_router: ^13.2.0
+  equatable: ^2.0.5
+  json_annotation: ^4.9.0
+
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.9
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - .env
+
+  # Fonts are loaded via the google_fonts package at runtime.
+  # No local font files needed.

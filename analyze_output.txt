@@ -1,0 +1,370 @@
+﻿Analyzing KindleJoy...                                          
+
+   info - Unnecessary braces in a string interpolation - lib\core\config\app_config.dart:14:44 - unnecessary_brace_in_string_interps
+   info - Unnecessary braces in a string interpolation - lib\core\config\app_config.dart:15:43 - unnecessary_brace_in_string_interps
+   info - Unnecessary braces in a string interpolation - lib\core\config\app_config.dart:16:45 - unnecessary_brace_in_string_interps
+   info - Unnecessary braces in a string interpolation - lib\core\config\app_config.dart:18:8 - unnecessary_brace_in_string_interps
+   info - Unnecessary braces in a string interpolation - lib\core\config\app_config.dart:20:8 - unnecessary_brace_in_string_interps
+   info - 'background' is deprecated and shouldn't be used. Use surface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\core\config\theme.dart:55:9 - deprecated_member_use
+   info - 'onBackground' is deprecated and shouldn't be used. Use onSurface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\core\config\theme.dart:59:9 - deprecated_member_use
+  error - Invalid constant value - lib\core\config\theme.dart:109:13 - invalid_constant
+  error - Undefined name 'AppConfig' - lib\core\config\theme.dart:109:13 - undefined_identifier
+  error - Invalid constant value - lib\core\config\theme.dart:110:13 - invalid_constant
+  error - Undefined name 'AppConfig' - lib\core\config\theme.dart:110:13 - undefined_identifier
+  error - The argument type 'CardTheme' can't be assigned to the parameter type 'CardThemeData?'.  - lib\core\config\theme.dart:124:18 - argument_type_not_assignable
+warning - Unused import: 'dart:io' - lib\core\services\groq_service.dart:2:8 - unused_import
+   info - Use 'const' for final variables initialized to a constant value - lib\core\services\groq_service.dart:129:5 - prefer_const_declarations
+warning - Unused import: 'core/services/behavior_logger.dart' - lib\main.dart:8:8 - unused_import
+   info - The type of the right operand ('ConnectivityResult') isn't a subtype or a supertype of the left operand ('List<ConnectivityResult>') - lib\presentation\providers\communication_provider.dart:59:22 - unrelated_type_equality_checks
+warning - Unused import: 'dart:io' - lib\presentation\providers\emotion_provider.dart:2:8 - unused_import
+   info - The type of the right operand ('ConnectivityResult') isn't a subtype or a supertype of the left operand ('List<ConnectivityResult>') - lib\presentation\providers\emotion_provider.dart:47:22 - unrelated_type_equality_checks
+warning - Unused import: '../../data/models/child_profile.dart' - lib\presentation\providers\learning_provider.dart:4:8 - unused_import
+   info - The type of the right operand ('ConnectivityResult') isn't a subtype or a supertype of the left operand ('List<ConnectivityResult>') - lib\presentation\providers\learning_provider.dart:30:22 - unrelated_type_equality_checks
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/child_profile_provider.dart' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:7:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../core/services/storage_service.dart' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:8:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/behavior_log.dart' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:9:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../core/services/groq_service.dart' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:10:8 - uri_does_not_exist
+  error - Undefined name 'StorageService' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:32:18 - undefined_identifier
+  error - Undefined name 'BehaviorLogType' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:34:33 - undefined_identifier
+  error - Undefined name 'BehaviorLogType' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:38:33 - undefined_identifier
+  error - Undefined name 'GroqService' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:42:28 - undefined_identifier
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:57:36 - undefined_identifier
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:59:31 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type '_CaregiverDashboardState' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:62:14 - undefined_method
+  error - Invalid constant value - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:69:37 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:69:37 - undefined_identifier
+  error - Undefined name 'StorageService' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:76:11 - undefined_identifier
+  error - The name 'BehaviorLog' isn't a type, so it can't be used as a type argument - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:77:12 - non_type_as_type_argument
+  error - Undefined name 'BehaviorLogType' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:81:23 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type '_CaregiverDashboardState' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:87:12 - undefined_method
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:107:31 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:126:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:135:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:144:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:161:28 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:165:34 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:211:44 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:275:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:277:41 - deprecated_member_use
+  error - Invalid constant value - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:288:40 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:288:40 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:315:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:317:35 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:320:22 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\communication\communication_board_screen.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\communication\communication_board_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/communication_provider.dart' - lib\presentation\screens\communication\communication_board_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/communication_icon.dart' - lib\presentation\screens\communication\communication_board_screen.dart:7:8 - uri_does_not_exist
+  error - Undefined name 'selectedIconsProvider' - lib\presentation\screens\communication\communication_board_screen.dart:14:37 - undefined_identifier
+  error - Undefined name 'aacCategoryProvider' - lib\presentation\screens\communication\communication_board_screen.dart:15:32 - undefined_identifier
+  error - Undefined name 'expandedSentenceProvider' - lib\presentation\screens\communication\communication_board_screen.dart:16:37 - undefined_identifier
+  error - Undefined name 'CommunicationIcon' - lib\presentation\screens\communication\communication_board_screen.dart:17:19 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type 'CommunicationBoardScreen' - lib\presentation\screens\communication\communication_board_screen.dart:19:12 - undefined_method
+  error - Undefined name 'selectedIconsProvider' - lib\presentation\screens\communication\communication_board_screen.dart:28:24 - undefined_identifier
+  error - Undefined name 'expandedSentenceProvider' - lib\presentation\screens\communication\communication_board_screen.dart:29:24 - undefined_identifier
+  error - Undefined name 'expandedSentenceProvider' - lib\presentation\screens\communication\communication_board_screen.dart:31:37 - undefined_identifier
+  error - Undefined name 'expandedSentenceProvider' - lib\presentation\screens\communication\communication_board_screen.dart:33:26 - undefined_identifier
+  error - Undefined name 'CommunicationIcon' - lib\presentation\screens\communication\communication_board_screen.dart:41:25 - undefined_identifier
+  error - Undefined name 'aacCategoryProvider' - lib\presentation\screens\communication\communication_board_screen.dart:44:26 - undefined_identifier
+  error - The method 'AacIconTile' isn't defined for the type 'CommunicationBoardScreen' - lib\presentation\screens\communication\communication_board_screen.dart:64:24 - undefined_method
+  error - Undefined name 'selectedIconsProvider' - lib\presentation\screens\communication\communication_board_screen.dart:69:29 - undefined_identifier
+  error - The name 'CommunicationIcon' isn't a type, so it can't be used as a type argument - lib\presentation\screens\communication\communication_board_screen.dart:82:14 - non_type_as_type_argument
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:104:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:106:35 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:109:22 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\communication\communication_board_screen.dart:123:26 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:123:26 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:134:36 - undefined_identifier
+  error - The property 'emoji' can't be unconditionally accessed because the receiver can be 'null' - lib\presentation\screens\communication\communication_board_screen.dart:140:52 - unchecked_use_of_nullable_value
+  error - The property 'label' can't be unconditionally accessed because the receiver can be 'null' - lib\presentation\screens\communication\communication_board_screen.dart:140:63 - unchecked_use_of_nullable_value
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:142:39 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\communication\communication_board_screen.dart:144:46 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:144:46 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\communication\communication_board_screen.dart:153:30 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:153:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:165:26 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:172:26 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\communication\communication_board_screen.dart:204:24 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\communication\communication_board_screen.dart:206:43 - deprecated_member_use
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:264:35 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:264:55 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:267:37 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:267:57 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\communication\communication_board_screen.dart:275:52 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\emotion\breathing_guide_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\emotion\breathing_guide_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/emotion_provider.dart' - lib\presentation\screens\emotion\breathing_guide_screen.dart:7:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../core/services/tts_service.dart' - lib\presentation\screens\emotion\breathing_guide_screen.dart:8:8 - uri_does_not_exist
+   info - The private field _currentStep could be 'final' - lib\presentation\screens\emotion\breathing_guide_screen.dart:22:7 - prefer_final_fields
+warning - The value of the field '_currentStep' isn't used - lib\presentation\screens\emotion\breathing_guide_screen.dart:22:7 - unused_field
+  error - Undefined name 'emotionRegulationProvider' - lib\presentation\screens\emotion\breathing_guide_screen.dart:45:31 - undefined_identifier
+  error - Undefined name 'TtsService' - lib\presentation\screens\emotion\breathing_guide_screen.dart:47:13 - undefined_identifier
+  error - Undefined name 'TtsService' - lib\presentation\screens\emotion\breathing_guide_screen.dart:71:5 - undefined_identifier
+  error - Undefined name 'emotionRegulationProvider' - lib\presentation\screens\emotion\breathing_guide_screen.dart:77:39 - undefined_identifier
+warning - The value of the local variable 'emotion' isn't used - lib\presentation\screens\emotion\breathing_guide_screen.dart:79:11 - unused_local_variable
+  error - Undefined name 'selectedEmotionProvider' - lib\presentation\screens\emotion\breathing_guide_screen.dart:79:31 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type '_BreathingGuideScreenState' - lib\presentation\screens\emotion\breathing_guide_screen.dart:81:12 - undefined_method
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:100:31 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:101:31 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:106:38 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\emotion\breathing_guide_screen.dart:120:38 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:120:38 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:143:34 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:146:38 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\emotion\breathing_guide_screen.dart:154:40 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:154:40 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\emotion\breathing_guide_screen.dart:189:36 - invalid_constant
+  error - The values in a const list literal must be constants - lib\presentation\screens\emotion\breathing_guide_screen.dart:189:36 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:189:36 - undefined_identifier
+  error - The values in a const list literal must be constants - lib\presentation\screens\emotion\breathing_guide_screen.dart:189:57 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:189:57 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:196:36 - undefined_identifier
+  error - Undefined name 'emotionRegulationProvider' - lib\presentation\screens\emotion\breathing_guide_screen.dart:229:34 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\breathing_guide_screen.dart:234:44 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\emotion\emotion_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\emotion\emotion_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/emotion_provider.dart' - lib\presentation\screens\emotion\emotion_screen.dart:7:8 - uri_does_not_exist
+  error - Undefined name 'cameraProvider' - lib\presentation\screens\emotion\emotion_screen.dart:28:32 - undefined_identifier
+  error - The argument type 'Object' can't be assigned to the parameter type 'CameraDescription'.  - lib\presentation\screens\emotion\emotion_screen.dart:30:39 - argument_type_not_assignable
+  error - Undefined name 'emotionRegulationProvider' - lib\presentation\screens\emotion\emotion_screen.dart:39:24 - undefined_identifier
+  error - Undefined name 'emotionRegulationProvider' - lib\presentation\screens\emotion\emotion_screen.dart:60:14 - undefined_identifier
+  error - Undefined name 'emotionRegulationProvider' - lib\presentation\screens\emotion\emotion_screen.dart:66:33 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type '_EmotionScreenState' - lib\presentation\screens\emotion\emotion_screen.dart:68:12 - undefined_method
+  error - Invalid constant value - lib\presentation\screens\emotion\emotion_screen.dart:80:47 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:80:47 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:121:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:122:14 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:123:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:124:17 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:125:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:126:22 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:135:26 - undefined_identifier
+  error - Undefined name 'emotionOptions' - lib\presentation\screens\emotion\emotion_screen.dart:143:25 - undefined_identifier
+  error - The method 'EmotionIconCard' isn't defined for the type '_SelectionView' - lib\presentation\screens\emotion\emotion_screen.dart:144:24 - undefined_method
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:147:52 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:163:24 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:166:28 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\emotion\emotion_screen.dart:178:30 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:178:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\emotion\emotion_screen.dart:216:30 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\home\home_screen.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\home\home_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/child_profile_provider.dart' - lib\presentation\screens\home\home_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/learning_provider.dart' - lib\presentation\screens\home\home_screen.dart:7:8 - uri_does_not_exist
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\home\home_screen.dart:14:31 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type 'HomeScreen' - lib\presentation\screens\home\home_screen.dart:17:12 - undefined_method
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:34:47 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:58:22 - undefined_identifier
+  error - Undefined name 'learningModuleProvider' - lib\presentation\screens\home\home_screen.dart:60:26 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:71:22 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:81:22 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\home\home_screen.dart:133:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\home\home_screen.dart:133:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\home\home_screen.dart:138:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\home\home_screen.dart:141:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\home\home_screen.dart:159:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\home\home_screen.dart:166:34 - deprecated_member_use
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:199:18 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:201:37 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:204:22 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\home\home_screen.dart:221:24 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:221:24 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\home\home_screen.dart:242:20 - invalid_constant
+  error - The values in a const list literal must be constants - lib\presentation\screens\home\home_screen.dart:242:20 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:242:20 - undefined_identifier
+  error - The values in a const list literal must be constants - lib\presentation\screens\home\home_screen.dart:242:44 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:242:44 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\home_screen.dart:249:20 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\home\home_screen.dart:269:41 - deprecated_member_use
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\home\routine_schedule_screen.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\home\routine_schedule_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../core/services/storage_service.dart' - lib\presentation\screens\home\routine_schedule_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/routine_item.dart' - lib\presentation\screens\home\routine_schedule_screen.dart:7:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/child_profile_provider.dart' - lib\presentation\screens\home\routine_schedule_screen.dart:8:8 - uri_does_not_exist
+  error - The name 'RoutineItem' isn't a type, so it can't be used as a type argument - lib\presentation\screens\home\routine_schedule_screen.dart:20:8 - non_type_as_type_argument
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\home\routine_schedule_screen.dart:30:30 - undefined_identifier
+  error - Undefined name 'StorageService' - lib\presentation\screens\home\routine_schedule_screen.dart:34:27 - undefined_identifier
+  error - Undefined name 'StorageService' - lib\presentation\screens\home\routine_schedule_screen.dart:40:13 - undefined_identifier
+  error - Undefined name 'StorageService' - lib\presentation\screens\home\routine_schedule_screen.dart:49:13 - undefined_identifier
+  error - The property 'isCompleted' can't be unconditionally accessed because the receiver can be 'null' - lib\presentation\screens\home\routine_schedule_screen.dart:55:32 - unchecked_use_of_nullable_value
+  error - The method 'SensoryScaffold' isn't defined for the type '_RoutineScheduleScreenState' - lib\presentation\screens\home\routine_schedule_screen.dart:59:12 - undefined_method
+  error - Invalid constant value - lib\presentation\screens\home\routine_schedule_screen.dart:83:36 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:83:36 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:93:38 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:94:28 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:117:29 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:118:29 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:122:31 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:123:31 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:128:34 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:148:39 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:149:39 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\home\routine_schedule_screen.dart:159:42 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:159:42 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:171:35 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:175:37 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:176:37 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:200:26 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:203:30 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\home\routine_schedule_screen.dart:214:36 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\home\routine_schedule_screen.dart:214:36 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\learning\activity_step_screen.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\learning\activity_step_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/learning_provider.dart' - lib\presentation\screens\learning\activity_step_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/learning_module.dart' - lib\presentation\screens\learning\activity_step_screen.dart:7:8 - uri_does_not_exist
+  error - Undefined class 'LearningModule' - lib\presentation\screens\learning\activity_step_screen.dart:10:9 - undefined_class
+  error - Undefined name 'learningModuleProvider' - lib\presentation\screens\learning\activity_step_screen.dart:22:31 - undefined_identifier
+  error - Undefined name 'learningModuleProvider' - lib\presentation\screens\learning\activity_step_screen.dart:36:15 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type '_ActivityStepScreenState' - lib\presentation\screens\learning\activity_step_screen.dart:48:12 - undefined_method
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:61:40 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:62:30 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\learning\activity_step_screen.dart:70:32 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:70:32 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:80:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:84:34 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\learning\activity_step_screen.dart:104:38 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:104:38 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:123:31 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:124:31 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\activity_step_screen.dart:164:26 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\learning\learning_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\learning\learning_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/learning_provider.dart' - lib\presentation\screens\learning\learning_screen.dart:7:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/learning_module.dart' - lib\presentation\screens\learning\learning_screen.dart:8:8 - uri_does_not_exist
+  error - Undefined name 'learningModuleProvider' - lib\presentation\screens\learning\learning_screen.dart:15:35 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type 'LearningScreen' - lib\presentation\screens\learning\learning_screen.dart:17:12 - undefined_method
+  error - Undefined name 'learningModuleProvider' - lib\presentation\screens\learning\learning_screen.dart:23:24 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\learning\learning_screen.dart:46:55 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:46:55 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:50:24 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:59:28 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\learning\learning_screen.dart:85:53 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:85:53 - undefined_identifier
+  error - Undefined class 'LearningModule' - lib\presentation\screens\learning\learning_screen.dart:95:9 - undefined_class
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\learning\learning_screen.dart:118:61 - deprecated_member_use
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:150:28 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:153:32 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:156:34 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\learning\learning_screen.dart:173:44 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:173:44 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:211:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:213:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\learning\learning_screen.dart:215:16 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\onboarding\onboarding_screen.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\onboarding\onboarding_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/child_profile_provider.dart' - lib\presentation\screens\onboarding\onboarding_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/child_profile.dart' - lib\presentation\screens\onboarding\onboarding_screen.dart:7:8 - uri_does_not_exist
+  error - Undefined class 'CommunicationLevel' - lib\presentation\screens\onboarding\onboarding_screen.dart:23:3 - undefined_class
+  error - Undefined name 'CommunicationLevel' - lib\presentation\screens\onboarding\onboarding_screen.dart:23:35 - undefined_identifier
+  error - The method 'ChildProfile' isn't defined for the type '_OnboardingScreenState' - lib\presentation\screens\onboarding\onboarding_screen.dart:51:21 - undefined_method
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\onboarding\onboarding_screen.dart:57:20 - undefined_identifier
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\onboarding\onboarding_screen.dart:63:33 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type '_OnboardingScreenState' - lib\presentation\screens\onboarding\onboarding_screen.dart:65:12 - undefined_method
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:131:25 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:131:45 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:164:26 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:196:39 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:204:26 - undefined_identifier
+  error - Undefined class 'CommunicationLevel' - lib\presentation\screens\onboarding\onboarding_screen.dart:214:9 - undefined_class
+  error - The name 'CommunicationLevel' isn't a type, so it can't be used as a type argument - lib\presentation\screens\onboarding\onboarding_screen.dart:215:22 - non_type_as_type_argument
+  error - Undefined name 'CommunicationLevel' - lib\presentation\screens\onboarding\onboarding_screen.dart:231:14 - undefined_identifier
+  error - Undefined name 'CommunicationLevel' - lib\presentation\screens\onboarding\onboarding_screen.dart:233:15 - undefined_identifier
+  error - Undefined name 'CommunicationLevel' - lib\presentation\screens\onboarding\onboarding_screen.dart:234:15 - undefined_identifier
+  error - Undefined name 'CommunicationLevel' - lib\presentation\screens\onboarding\onboarding_screen.dart:235:15 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:247:27 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:248:27 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:252:29 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:253:29 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:265:52 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:306:35 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\onboarding\onboarding_screen.dart:314:26 - undefined_identifier
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\settings\settings_screen.dart:3:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\settings\settings_screen.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../core/services/tts_service.dart' - lib\presentation\screens\settings\settings_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/child_profile_provider.dart' - lib\presentation\screens\settings\settings_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/child_profile.dart' - lib\presentation\screens\settings\settings_screen.dart:7:8 - uri_does_not_exist
+  error - Undefined name 'TtsService' - lib\presentation\screens\settings\settings_screen.dart:24:19 - undefined_identifier
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\settings\settings_screen.dart:29:36 - undefined_identifier
+  error - The method 'SensoryScaffold' isn't defined for the type '_SettingsScreenState' - lib\presentation\screens\settings\settings_screen.dart:32:12 - undefined_method
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\settings\settings_screen.dart:38:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\settings\settings_screen.dart:42:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\settings\settings_screen.dart:50:11 - prefer_const_constructors
+  error - Undefined name 'TtsService' - lib\presentation\screens\settings\settings_screen.dart:57:15 - undefined_identifier
+  error - Undefined name 'TtsService' - lib\presentation\screens\settings\settings_screen.dart:69:15 - undefined_identifier
+  error - Undefined name 'TtsService' - lib\presentation\screens\settings\settings_screen.dart:80:15 - undefined_identifier
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\settings\settings_screen.dart:86:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\settings\settings_screen.dart:102:11 - prefer_const_constructors
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:106:20 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:112:20 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:120:28 - undefined_identifier
+  error - Undefined class 'ChildProfile' - lib\presentation\screens\settings\settings_screen.dart:127:44 - undefined_class
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:140:62 - undefined_identifier
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\settings\settings_screen.dart:146:25 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\settings\settings_screen.dart:169:22 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:169:22 - undefined_identifier
+  error - Undefined class 'ChildProfile' - lib\presentation\screens\settings\settings_screen.dart:176:9 - undefined_class
+  error - Invalid constant value - lib\presentation\screens\settings\settings_screen.dart:185:20 - invalid_constant
+  error - The values in a const list literal must be constants - lib\presentation\screens\settings\settings_screen.dart:185:20 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:185:20 - undefined_identifier
+  error - The values in a const list literal must be constants - lib\presentation\screens\settings\settings_screen.dart:185:44 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:185:44 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:190:35 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\settings\settings_screen.dart:204:30 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:204:30 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\settings\settings_screen.dart:208:30 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:208:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:230:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:232:35 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\settings\settings_screen.dart:243:40 - invalid_constant
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:243:40 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:269:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:271:35 - undefined_identifier
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\presentation\screens\settings\settings_screen.dart:284:15 - deprecated_member_use
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:284:28 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:314:16 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:316:35 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\settings\settings_screen.dart:330:28 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\settings\settings_screen.dart:361:24 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\screens\settings\settings_screen.dart:363:43 - deprecated_member_use
+  error - Target of URI doesn't exist: '../../core/config/theme.dart' - lib\presentation\screens\splash\splash_screen.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../widgets/shared_widgets.dart' - lib\presentation\screens\splash\splash_screen.dart:5:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../providers/child_profile_provider.dart' - lib\presentation\screens\splash\splash_screen.dart:6:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../data/models/child_profile.dart' - lib\presentation\screens\splash\splash_screen.dart:7:8 - uri_does_not_exist
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\splash\splash_screen.dart:26:30 - undefined_identifier
+  error - Undefined name 'childProfileProvider' - lib\presentation\screens\splash\splash_screen.dart:34:30 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:56:24 - undefined_identifier
+  error - Invalid constant value - lib\presentation\screens\splash\splash_screen.dart:70:32 - invalid_constant
+  error - The values in a const list literal must be constants - lib\presentation\screens\splash\splash_screen.dart:70:32 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:70:32 - undefined_identifier
+  error - The values in a const list literal must be constants - lib\presentation\screens\splash\splash_screen.dart:70:51 - non_constant_list_element
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:70:51 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:77:32 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:96:32 - undefined_identifier
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:106:32 - undefined_identifier
+  error - The method 'BigTouchButton' isn't defined for the type '_SplashScreenState' - lib\presentation\screens\splash\splash_screen.dart:113:17 - undefined_method
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:116:26 - undefined_identifier
+  error - The method 'BigTouchButton' isn't defined for the type '_SplashScreenState' - lib\presentation\screens\splash\splash_screen.dart:123:17 - undefined_method
+  error - Undefined name 'AppColors' - lib\presentation\screens\splash\splash_screen.dart:126:26 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:104:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:109:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:126:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:160:35 - deprecated_member_use
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\widgets\shared_widgets.dart:167:22 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\widgets\shared_widgets.dart:168:13 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:219:24 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:221:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:224:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\shared_widgets.dart:240:30 - deprecated_member_use
+  error - The name 'MyApp' isn't a class - test\widget_test.dart:16:35 - creation_with_non_type
+
+flutter : 358 issues found. (ran in 5.4s)
+At line:1 char:1
++ flutter analyze 2>&1 | Out-File -FilePath 
+"analyze_output.txt" -Encod ...
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (358 issues found. 
+    (ran in 5.4s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

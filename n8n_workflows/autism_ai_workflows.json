@@ -1,0 +1,486 @@
+{
+  "name": "KindleJoy – All-in-One",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "autism-ai",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 600]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.task }}",
+                    "rightValue": "learning",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": "Learning"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.task }}",
+                    "rightValue": "emotion",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": "Emotion"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.task }}",
+                    "rightValue": "aac-expand",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": "AAC"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.task }}",
+                    "rightValue": "log-behavior",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": "Log"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.task }}",
+                    "rightValue": "caregiver-summary",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": "Summary"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.task }}",
+                    "rightValue": "behavioral-adaptation",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": "Adaptation"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "switch-001",
+      "name": "Route by Task",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [480, 600]
+    },
+
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst profile = body.child_profile || {};\nconst behavior = body.recent_behavior || {};\nconst history = body.learning_history || {};\nconst adaptation = body.behavioral_adaptation || {};\nconst preferredCategory = history.preferred_category || adaptation.recommended_activity_type || 'cognitive';\nconst avoidRecent = history.avoid_recent || '';\nconst requestId = body.request_id || Date.now().toString();\nconst difficulty = adaptation.recommended_difficulty || profile.difficulty_level || history.current_difficulty || 'medium';\nconst instructionStyle = adaptation.instruction_style || history.instruction_style || 'visual-heavy';\n\nconst payload = {\n  model: 'llama-3.3-70b-versatile',\n  messages: [\n    {\n      role: 'system',\n      content: 'You are a specialized AI assistant for children with Autism Spectrum Disorder. Always respond with valid JSON only. No markdown, no explanations outside JSON. Be creative and generate varied, INTERACTIVE responses each time. EVERY step MUST include activity_type, hint_text, and reward_emoji fields. NEVER use activity_type instruction for interactive steps — use tap_target, drawing, counting, or matching instead.'\n    },\n    {\n      role: 'user',\n      content: `Generate a personalized INTERACTIVE learning activity as structured JSON.\\n\\nRequest ID: ${requestId}\\nChild Profile: ${JSON.stringify(profile)}\\nRecent Behavior: ${JSON.stringify(behavior)}\\nLearning History: ${JSON.stringify(history)}\\nBehavioral Adaptation: ${JSON.stringify(adaptation)}\\nTask: generate_interactive_learning_module\\n\\nCRITICAL RULES:\\n1. Create a COMPLETELY NEW and UNIQUE activity\\n2. Preferred category: ${preferredCategory}\\n3. DO NOT repeat title: \"${avoidRecent}\"\\n4. Activity must have 3-5 steps with VARIED activity types\\n5. Each step should be SHORT (max 8 words instruction)\\n6. Difficulty: ${difficulty}\\n7. Instruction style: ${instructionStyle}\\n8. MINIMUM 3 out of every 4 steps MUST be interactive (tap_target, drawing, counting, or matching). Only 1 step max can be instruction type.\\n9. Return ONLY valid JSON\\n10. EVERY step MUST have activity_type, hint_text, and reward_emoji\\n11. When instruction says Tap -> activity_type MUST be tap_target with tap_targets array\\n12. When instruction says Draw/Trace -> activity_type MUST be drawing with drawing_prompt\\n13. When instruction says Count -> activity_type MUST be counting with target_count\\n14. When instruction says Match -> activity_type MUST be matching with match_pairs\\n\\nACTIVITY TYPES (use at least 3 different interactive types):\\n- \"instruction\": ONLY for intro/welcome steps. Maximum 1 per activity.\\n- \"tap_target\": Child taps items on screen. REQUIRED: tap_targets array with 5-9 emojis (mix correct + wrong). For colors use: 🟡🔴🔵🟢🟠🟣⚪⚫\\n- \"drawing\": Child draws with finger. REQUIRED: drawing_prompt (circle, line, star, etc.)\\n- \"counting\": Child taps objects one by one. REQUIRED: target_count (3-10)\\n- \"matching\": Child flips cards for pairs. REQUIRED: match_pairs array with emoji pairs like [\"🍎\",\"🍎\",\"🍌\",\"🍌\"]\\n- \"sequence\": Arrange in order\\n\\nRequired JSON format:\\n{\\n  \"activity_title\": \"string\",\\n  \"intro_audio\": \"string (TTS greeting)\",\\n  \"completion_audio\": \"string (TTS celebration)\",\\n  \"total_stars\": 3-5,\\n  \"skills_taught\": [\"skill1\", \"skill2\"],\\n  \"adaptive_hint\": \"string\",\\n  \"steps\": [\\n    {\\n      \"step_number\": 1,\\n      \"instruction\": \"string (max 8 words)\",\\n      \"emoji\": \"string\",\\n      \"duration_seconds\": 20-45,\\n      \"activity_type\": \"instruction|tap_target|drawing|counting|matching|sequence\",\\n      \"tap_targets\": [\"emoji1\",\"emoji2\"] or null,\\n      \"drawing_prompt\": \"string\" or null,\\n      \"target_count\": number or null,\\n      \"match_pairs\": [\"emoji\",\"emoji\"] or null,\\n      \"hint_text\": \"helpful hint\",\\n      \"reward_emoji\": \"star or similar\"\\n    }\\n  ],\\n  \"difficulty_level\": \"easy|medium|hard\",\\n  \"visual_support_required\": true,\\n  \"reinforcement_phrase\": \"string\",\\n  \"category\": \"communication|social|sensory|cognitive|motor\"\\n}\\n\\nEXAMPLE (notice: only 1 instruction, rest are interactive):\\n{\\n  \"activity_title\": \"Ocean Friends Adventure\",\\n  \"steps\": [\\n    {\"step_number\": 1, \"instruction\": \"Welcome to the ocean!\", \"emoji\": \"🌊\", \"activity_type\": \"instruction\", \"hint_text\": \"Fish swim in water\", \"reward_emoji\": \"⭐\"},\\n    {\"step_number\": 2, \"instruction\": \"Count 4 fish\", \"emoji\": \"🐠\", \"activity_type\": \"counting\", \"target_count\": 4, \"hint_text\": \"Tap each fish\", \"reward_emoji\": \"🌟\"},\\n    {\"step_number\": 3, \"instruction\": \"Tap only blue ones\", \"emoji\": \"👆\", \"activity_type\": \"tap_target\", \"tap_targets\": [\"🔵\",\"🔴\",\"🔵\",\"🟢\",\"🔵\",\"🟡\",\"🔵\",\"🟠\",\"🔴\"], \"hint_text\": \"Blue circles!\", \"reward_emoji\": \"🎉\"},\\n    {\"step_number\": 4, \"instruction\": \"Draw a fish\", \"emoji\": \"✏️\", \"activity_type\": \"drawing\", \"drawing_prompt\": \"fish\", \"hint_text\": \"Start with oval\", \"reward_emoji\": \"🏆\"}\\n  ]\\n}`\n    }\n  ],\n  max_tokens: 1536,\n  temperature: 0.85\n};\n\nreturn [{ json: { groqPayload: JSON.stringify(payload) } }];"
+      },
+      "id": "learn-build",
+      "name": "Build Learning Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 100]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.groqPayload }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "learn-groq",
+      "name": "Groq - Learning",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1060, 100],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-key",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.choices[0].message.content;\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}');\nif (start !== -1 && end !== -1) {\n  return [{ json: JSON.parse(raw.substring(start, end + 1)) }];\n}\nreturn [{ json: { error: 'Could not parse JSON', raw } }];"
+      },
+      "id": "learn-parse",
+      "name": "Parse Learning",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 100]
+    },
+    {
+      "parameters": { "options": { "responseCode": 200 } },
+      "id": "learn-respond",
+      "name": "Respond Learning",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1620, 100]
+    },
+
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst randomSeed = Date.now() % 1000;\n\nconst emotionGuidance = {\n  'sad': 'Focus on comfort, connection, and gentle activities.',\n  'angry': 'Focus on safe physical release and energy outlets.',\n  'scared': 'Focus on safety, security, and reassurance.',\n  'tired': 'Focus on rest and low-energy soothing activities.',\n  'overwhelmed': 'Focus on reducing stimulation and creating quiet space.',\n  'happy': 'Focus on celebrating and sharing joy.'\n};\n\nconst guidance = emotionGuidance[body.emotion] || 'Focus on calming activities.';\n\nconst payload = {\n  model: 'llama-3.3-70b-versatile',\n  messages: [\n    {\n      role: 'system',\n      content: 'You are a caring AI assistant helping a child with Autism manage their emotions. Generate UNIQUE, emotion-specific responses. Always respond with valid JSON only.'\n    },\n    {\n      role: 'user',\n      content: `Generate a calming regulation response SPECIFICALLY for when a child feels ${body.emotion}.\\n\\nThe child is currently feeling: **${body.emotion}**\\n${guidance}\\n\\nInput: {\"emotion\": \"${body.emotion}\", \"recent_behavior\": \"${body.recent_behavior}\", \"sensory_sensitivity\": ${body.sensory_sensitivity || 3}, \"random_seed\": ${randomSeed}}\\n\\nCRITICAL RULES:\\n1. calming_steps MUST be specific to ${body.emotion} (not generic)\\n2. breathing_exercise name should relate to ${body.emotion}\\n3. positive_reinforcement should acknowledge the ${body.emotion} feeling\\n4. calming_activity should help with ${body.emotion} specifically\\n5. Generate UNIQUE content each time\\n6. NO medical diagnosis\\n7. Simple, child-friendly language\\n8. Return ONLY valid JSON\\n\\nExamples of emotion-specific activities:\\n- sad: cozy blanket, hugging stuffed animal, watching funny videos\\n- angry: squeezing stress ball, stomping feet, ripping paper\\n- scared: blanket fort, holding favorite toy, singing a brave song\\n- tired: gentle stretching, quiet music, lying down\\n- overwhelmed: quiet space, noise-canceling headphones, dimming lights\\n- happy: dancing, sharing joy, drawing what made you happy\\n\\nRequired JSON format:\\n{\\n  \"calming_steps\": [\"step1\", \"step2\", \"step3\"],\\n  \"breathing_exercise\": {\"name\": \"string\", \"inhale_seconds\": 4, \"hold_seconds\": 2, \"exhale_seconds\": 4, \"rounds\": 3, \"description\": \"string\"},\\n  \"positive_reinforcement\": \"string\",\\n  \"calming_activity\": \"string\"\\n}`\n    }\n  ],\n  max_tokens: 1024,\n  temperature: 0.85\n};\n\nreturn [{ json: { groqPayload: JSON.stringify(payload) } }];"
+      },
+      "id": "emo-build",
+      "name": "Build Emotion Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.groqPayload }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "emo-groq",
+      "name": "Groq - Emotion",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1060, 320],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-key",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.choices[0].message.content;\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}');\nif (start !== -1 && end !== -1) {\n  return [{ json: JSON.parse(raw.substring(start, end + 1)) }];\n}\nreturn [{ json: { error: 'Could not parse JSON', raw } }];"
+      },
+      "id": "emo-parse",
+      "name": "Parse Emotion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 320]
+    },
+    {
+      "parameters": { "options": { "responseCode": 200 } },
+      "id": "emo-respond",
+      "name": "Respond Emotion",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1620, 320]
+    },
+
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst icons = (body.selected_icons || []).join(', ');\nconst name = body.child_name || 'the child';\nconst age = body.age_years || 7;\n\nconst payload = {\n  model: 'llama-3.1-8b-instant',\n  messages: [\n    {\n      role: 'system',\n      content: 'You are a helpful assistant for children with autism. Be concise and child-friendly.'\n    },\n    {\n      role: 'user',\n      content: `A child with autism selected these communication icons: ${icons}\\nChild name: ${name}, Age: ${age} years\\n\\nCreate a simple, friendly sentence from these icons that:\\n- Uses child-friendly language\\n- Is grammatically correct\\n- Is short (max 12 words)\\n- Reflects what the child is trying to communicate\\n\\nReturn ONLY the sentence as plain text, nothing else.`\n    }\n  ],\n  max_tokens: 64,\n  temperature: 0.5\n};\n\nreturn [{ json: { groqPayload: JSON.stringify(payload) } }];"
+      },
+      "id": "aac-build",
+      "name": "Build AAC Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 540]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.groqPayload }}",
+        "options": { "timeout": 20000 }
+      },
+      "id": "aac-groq",
+      "name": "Groq - AAC",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1060, 540],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-key",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const sentence = $input.first().json.choices[0].message.content.trim();\nreturn [{ json: { sentence } }];"
+      },
+      "id": "aac-parse",
+      "name": "Extract AAC Sentence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 540]
+    },
+    {
+      "parameters": { "options": { "responseCode": 200 } },
+      "id": "aac-respond",
+      "name": "Respond AAC",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1620, 540]
+    },
+
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst profileId = body.profile_id || 'unknown';\nconst batchSize = body.batch_size || 0;\nconst logs = body.logs || [];\n\nconsole.log(`[BehaviorLog] profile=${profileId} batch=${batchSize}`);\nlogs.forEach((log, i) => {\n  console.log(`  [${i}] type=${log.type} ts=${log.timestamp}`);\n});\n\nreturn [{ json: { status: 'ok', received: batchSize, profile_id: profileId } }];"
+      },
+      "id": "log-process",
+      "name": "Process Logs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 760]
+    },
+    {
+      "parameters": { "options": { "responseCode": 200 } },
+      "id": "log-respond",
+      "name": "Respond Log",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1060, 760]
+    },
+
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst weeklyData = JSON.stringify(body.weekly_data || {});\nconst childName = body.child_name || 'the child';\n\nconst payload = {\n  model: 'llama-3.3-70b-versatile',\n  messages: [\n    {\n      role: 'system',\n      content: 'You are a specialized AI assistant that generates weekly progress summaries for caregivers of children with autism. Always respond with valid JSON only.'\n    },\n    {\n      role: 'user',\n      content: `Generate a weekly progress summary for caregiver of a child with autism.\\n\\nWeekly Data: ${weeklyData}\\nChild: ${childName}\\n\\nReturn ONLY valid JSON:\\n{\\n  \"highlights\": [\"string\"],\\n  \"emotion_patterns\": \"string\",\\n  \"learning_progress\": \"string\",\\n  \"recommended_activities\": [\"string\"],\\n  \"next_week_focus\": \"string\"\\n}`\n    }\n  ],\n  max_tokens: 1024,\n  temperature: 0.4\n};\n\nreturn [{ json: { groqPayload: JSON.stringify(payload) } }];"
+      },
+      "id": "sum-build",
+      "name": "Build Summary Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 980]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.groqPayload }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "sum-groq",
+      "name": "Groq - Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1060, 980],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-key",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.choices[0].message.content;\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}');\nif (start !== -1 && end !== -1) {\n  return [{ json: JSON.parse(raw.substring(start, end + 1)) }];\n}\nreturn [{ json: { error: 'Could not parse JSON', raw } }];"
+      },
+      "id": "sum-parse",
+      "name": "Parse Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 980]
+    },
+    {
+      "parameters": { "options": { "responseCode": 200 } },
+      "id": "sum-respond",
+      "name": "Respond Summary",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1620, 980]
+    },
+
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst profile = body.child_profile || {};\nconst context = body.behavior_context || {};\n\nconst payload = {\n  model: 'llama-3.1-8b-instant',\n  messages: [\n    {\n      role: 'system',\n      content: 'You are an AI Behavioral Learning Assistant for children with Autism. Analyze behavioral context and return structured adaptation guidance. Always respond with valid JSON only. Do NOT generate lessons. Do NOT provide diagnosis or clinical language.'\n    },\n    {\n      role: 'user',\n      content: `Analyze this behavioral context and return adaptation guidance.\\n\\nChild Profile: ${JSON.stringify(profile)}\\nBehavior Context: ${JSON.stringify(context)}\\n\\nDecision Rules:\\n- success_rate < 0.4: reduce difficulty to easy, visual-heavy\\n- success_rate > 0.8: increase difficulty\\n- engagement < 3 min: switch activity type\\n- emotional_state stressed/angry/overwhelmed: insert calming activity\\n- sensory_sensitivity >= 4: minimal-text style\\n- learning_speed < 0.3: repetition-based style\\n\\nConstraints: No time pressure, max 3 tasks per session, calm tone.\\n\\nReturn ONLY valid JSON:\\n{\\n  \"recommended_difficulty\": \"easy|medium|hard\",\\n  \"recommended_activity_type\": \"communication|social|sensory|cognitive|motor\",\\n  \"instruction_style\": \"visual-heavy|minimal-text|repetition-based\",\\n  \"session_length_minutes\": 5,\\n  \"insert_calming_activity\": false,\\n  \"reasoning_summary_for_caregiver\": \"string\"\\n}`\n    }\n  ],\n  max_tokens: 256,\n  temperature: 0.3\n};\n\nreturn [{ json: { groqPayload: JSON.stringify(payload) } }];"
+      },
+      "id": "adapt-build",
+      "name": "Build Adaptation Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 1200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.groqPayload }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "adapt-groq",
+      "name": "Groq - Adaptation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1060, 1200],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-key",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.choices[0].message.content;\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}');\nif (start !== -1 && end !== -1) {\n  return [{ json: JSON.parse(raw.substring(start, end + 1)) }];\n}\nreturn [{ json: { error: 'Could not parse JSON', raw } }];"
+      },
+      "id": "adapt-parse",
+      "name": "Parse Adaptation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 1200]
+    },
+    {
+      "parameters": { "options": { "responseCode": 200 } },
+      "id": "adapt-respond",
+      "name": "Respond Adaptation",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1620, 1200]
+    },
+
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nreturn [{ json: { error: 'Unknown task', task: body.task || 'missing' } }];"
+      },
+      "id": "unknown-task",
+      "name": "Unknown Task",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 1440]
+    },
+    {
+      "parameters": { "options": { "responseCode": 400 } },
+      "id": "unknown-respond",
+      "name": "Respond Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1060, 1440]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Route by Task", "type": "main", "index": 0 }]]
+    },
+    "Route by Task": {
+      "main": [
+        [{ "node": "Build Learning Prompt", "type": "main", "index": 0 }],
+        [{ "node": "Build Emotion Prompt", "type": "main", "index": 0 }],
+        [{ "node": "Build AAC Prompt", "type": "main", "index": 0 }],
+        [{ "node": "Process Logs", "type": "main", "index": 0 }],
+        [{ "node": "Build Summary Prompt", "type": "main", "index": 0 }],
+        [{ "node": "Build Adaptation Prompt", "type": "main", "index": 0 }],
+        [{ "node": "Unknown Task", "type": "main", "index": 0 }]
+      ]
+    },
+    "Build Learning Prompt": {
+      "main": [[{ "node": "Groq - Learning", "type": "main", "index": 0 }]]
+    },
+    "Groq - Learning": {
+      "main": [[{ "node": "Parse Learning", "type": "main", "index": 0 }]]
+    },
+    "Parse Learning": {
+      "main": [[{ "node": "Respond Learning", "type": "main", "index": 0 }]]
+    },
+    "Build Emotion Prompt": {
+      "main": [[{ "node": "Groq - Emotion", "type": "main", "index": 0 }]]
+    },
+    "Groq - Emotion": {
+      "main": [[{ "node": "Parse Emotion", "type": "main", "index": 0 }]]
+    },
+    "Parse Emotion": {
+      "main": [[{ "node": "Respond Emotion", "type": "main", "index": 0 }]]
+    },
+    "Build AAC Prompt": {
+      "main": [[{ "node": "Groq - AAC", "type": "main", "index": 0 }]]
+    },
+    "Groq - AAC": {
+      "main": [[{ "node": "Extract AAC Sentence", "type": "main", "index": 0 }]]
+    },
+    "Extract AAC Sentence": {
+      "main": [[{ "node": "Respond AAC", "type": "main", "index": 0 }]]
+    },
+    "Process Logs": {
+      "main": [[{ "node": "Respond Log", "type": "main", "index": 0 }]]
+    },
+    "Build Summary Prompt": {
+      "main": [[{ "node": "Groq - Summary", "type": "main", "index": 0 }]]
+    },
+    "Groq - Summary": {
+      "main": [[{ "node": "Parse Summary", "type": "main", "index": 0 }]]
+    },
+    "Parse Summary": {
+      "main": [[{ "node": "Respond Summary", "type": "main", "index": 0 }]]
+    },
+    "Build Adaptation Prompt": {
+      "main": [[{ "node": "Groq - Adaptation", "type": "main", "index": 0 }]]
+    },
+    "Groq - Adaptation": {
+      "main": [[{ "node": "Parse Adaptation", "type": "main", "index": 0 }]]
+    },
+    "Parse Adaptation": {
+      "main": [[{ "node": "Respond Adaptation", "type": "main", "index": 0 }]]
+    },
+    "Unknown Task": {
+      "main": [[{ "node": "Respond Error", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "tags": [{ "name": "autism-ai" }],
+  "active": true
+}

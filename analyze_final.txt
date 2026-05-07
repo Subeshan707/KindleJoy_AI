@@ -1,0 +1,20 @@
+Analyzing KindleJoy...                                          
+
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:57:14 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:155:32 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:156:23 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:312:20 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\caregiver\caregiver_dashboard_screen.dart:313:11 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\screens\communication\communication_board_screen.dart:101:20 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\communication\communication_board_screen.dart:102:11 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\screens\home\home_screen.dart:198:22 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\home\home_screen.dart:199:13 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\screens\home\routine_schedule_screen.dart:123:34 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\home\routine_schedule_screen.dart:124:25 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\screens\learning\learning_screen.dart:148:32 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\learning\learning_screen.dart:149:23 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\screens\onboarding\onboarding_screen.dart:264:34 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\widgets\shared_widgets.dart:167:22 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\widgets\shared_widgets.dart:168:13 - prefer_const_constructors
+
+16 issues found. (ran in 4.2s)
