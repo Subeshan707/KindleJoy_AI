@@ -65,8 +65,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  assets:
-    - .env
-
   # Fonts are loaded via the google_fonts package at runtime.
   # No local font files needed.
